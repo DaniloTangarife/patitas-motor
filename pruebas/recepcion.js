@@ -1,0 +1,14 @@
+const assert=require("node:assert/strict");
+const Recepcion=require("../src/Recepcion");
+const {simular,mostrarAtenciones}=require("../src/simulacion");
+const r=new Recepcion();assert.equal(r.llamarSiguiente(),null);
+r.registrarLlegada({mascota:"A",tipo:"General"});r.registrarLlegada({mascota:"B",tipo:"Urgencia"});r.registrarLlegada({mascota:"C",tipo:"Urgencia"});
+assert.equal(r.llamarSiguiente().mascota,"B");assert.equal(r.llamarSiguiente().mascota,"C");assert.equal(r.llamarSiguiente().mascota,"A");
+const {atenciones}=simular();
+assert.deepEqual(atenciones.map(x=>x.mascota),["Toby","Luna","Kira","Rocky","Max","Simón","Nala"]);
+assert.deepEqual(atenciones.map(x=>x.espera),[0,10,15,0,75,80,80]);
+assert.ok(atenciones.every(x=>x.inicio>=x.horaLlegada));
+const p=mostrarAtenciones(atenciones);
+assert.equal(p.Urgencia,25/3);assert.equal(p.General,235/4);
+assert.deepEqual(simular([]).atenciones,[]);
+console.log("Prioridad, FIFO y cálculo manual: OK");

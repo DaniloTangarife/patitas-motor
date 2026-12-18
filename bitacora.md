@@ -107,3 +107,36 @@ Arreglo: push 100000: 2.218ms
 Arreglo: shift 100000: 635.848ms
 Ambas estructuras vacías: true
 ```
+
+## MiniReto 6: urgencias primero
+Cálculo manual previo: un consultorio, 20 minutos; se registran primero todas las llegadas hasta la hora de liberación. La consulta en curso no se interrumpe.
+| Mascota | Tipo | Llegada | Inicio | Espera (min) |
+|---|---|---|---|---:|
+| Toby | General | 08:00 | 08:00 | 0 |
+| Luna | Urgencia | 08:10 | 08:20 | 10 |
+| Kira | Urgencia | 08:25 | 08:40 | 15 |
+| Rocky | Urgencia | 09:00 | 09:00 | 0 |
+| Max | General | 08:05 | 09:20 | 75 |
+| Simón | General | 08:20 | 09:40 | 80 |
+| Nala | General | 08:40 | 10:00 | 80 |
+Promedios: urgencias 25/3 = 8,33; generales 235/4 = 58,75 minutos.
+Traza de colas antes de llamar (U/G): 08:00 []/[Toby]; 08:20 [Luna]/[Max,Simón]; 08:40 [Kira]/[Max,Simón,Nala]; 09:00 [Rocky]/[Max,Simón,Nala]; 09:20 []/[Max,Simón,Nala]; 09:40 []/[Simón,Nala]; 10:00 []/[Nala]. Después de llamar se elimina el frente de la cola elegida. Recepción O(1) por operación; simulación O(n) con llegadas ya ordenadas, O(n) memoria incluidos reporte y colas.
+
+Evidencia de ejecución de `pruebas/recepcion.js` (Node v24.22.2):
+
+```text
+┌─────────┬─────────┬────────────┬─────────┬─────────┬────────┐
+│ (index) │ Mascota │ Tipo       │ Llegada │ Inicio  │ Espera │
+├─────────┼─────────┼────────────┼─────────┼─────────┼────────┤
+│ 0       │ 'Toby'  │ 'General'  │ '08:00' │ '08:00' │ 0      │
+│ 1       │ 'Luna'  │ 'Urgencia' │ '08:10' │ '08:20' │ 10     │
+│ 2       │ 'Kira'  │ 'Urgencia' │ '08:25' │ '08:40' │ 15     │
+│ 3       │ 'Rocky' │ 'Urgencia' │ '09:00' │ '09:00' │ 0      │
+│ 4       │ 'Max'   │ 'General'  │ '08:05' │ '09:20' │ 75     │
+│ 5       │ 'Simón' │ 'General'  │ '08:20' │ '09:40' │ 80     │
+│ 6       │ 'Nala'  │ 'General'  │ '08:40' │ '10:00' │ 80     │
+└─────────┴─────────┴────────────┴─────────┴─────────┴────────┘
+Urgencia: 8.33 min
+General: 58.75 min
+Prioridad, FIFO y cálculo manual: OK
+```
