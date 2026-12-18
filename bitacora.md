@@ -66,3 +66,19 @@ Evidencia de ejecución de `pruebas/lista.js` (Node v24.22.2):
 Seis casos de inserción: OK
 Casos borde, búsqueda e inserción intermedia: OK
 ```
+
+## MiniReto 4: registro clínico y comparación
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1), cola | O(1) amortizado, push |
+| Agregar al inicio | O(1) | O(n), unshift |
+| Acceder a la atención k | O(n) | O(1) |
+| Buscar por condición | O(n) | O(n) |
+| Eliminar primera | O(1) | O(n), shift |
+Se recorre el historial para localizar la última vacunación y buscar devuelve esa referencia sin índices. Registro por Map permite localizar la lista en tiempo esperado O(1). Total esperado Lola 275000, Toby 265000, Mía 280000.
+
+Evidencia de ejecución de `pruebas/registro.js` (Node v24.22.2):
+
+```text
+Registro y totales: OK
+```
