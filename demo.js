@@ -1,0 +1,22 @@
+const c=require("./src/dominio/catalogo");
+const {simularIntegrado,mostrarAtenciones}=require("./src/simulacion");
+const {mostrarHistoriales}=require("./src/reporte");
+const Registro=require("./src/dominio/RegistroClinico");
+const Editor=require("./src/dominio/Editor");
+console.log("1. CATÁLOGO DE SERVICIOS");
+c.listarCatalogo(c.catalogo);
+console.log("Servicios:",c.contarServicios(c.catalogo),"Niveles:",c.profundidad(c.catalogo));
+console.log("2. SIMULACIÓN DE LA MAÑANA");
+const r=simularIntegrado();mostrarAtenciones(r.atenciones);
+console.log("3. DESHACER Y REHACER");
+console.log(r.correccion);
+// Caso independiente para demostrar rehacer, sin alterar los siete historiales finales.
+const reg=new Registro(),editor=new Editor(reg);
+editor.agregar("Paciente de prueba",{motivo:"Registro de demostración",costo:0});
+editor.deshacer();console.log("Deshacer: historial presente",reg.obtenerHistorial("Paciente de prueba")!==null);
+editor.rehacer();console.log("Rehacer:",reg.obtenerHistorial("Paciente de prueba").obtenerTamanio());
+if(r.recepcion.llamarSiguiente()===null)console.log("Sala vacía: no hay turnos pendientes.");
+console.log("4. HISTORIALES FINALES");mostrarHistoriales(r.registro);
+console.log("5. BÚSQUEDA, RUTA Y PRECIO DE PAQUETE");
+console.log(c.buscarServicio(c.catalogo,"Gata"),c.rutaDeServicio(c.catalogo,"Gata").join(" > "));
+console.log("Paquete Cirugías: $"+c.precioPaquete(c.catalogo.subcategorias[1]).toLocaleString("es-CO"));

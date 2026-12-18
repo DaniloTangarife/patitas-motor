@@ -1,4 +1,4 @@
-const Cola=require("../src/Cola");
+const Cola=require("../src/estructuras/Cola");
 const n=100000;
 const turnos=Array.from({length:n},(_,i)=>({mascota:"Mascota "+i,tutor:"No informado",horaLlegada:i,motivo:"Consulta"}));
 const c=new Cola(),a=[];

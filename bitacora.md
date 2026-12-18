@@ -359,3 +359,35 @@ Mía: recursión coincide
 RangeError: Maximum call stack size exceeded
 Tamaño oficial con 100000: 100000 OK
 ```
+
+## MiniReto 12: lanzamiento y decisiones
+| Reto | Construcción y razón |
+|---|---|
+| 1 | Nodo permite referencias dinámicas |
+| 2 | Lista con cabeza y cola permite inserción constante |
+| 3 | Corrección de enlaces con anterior/actual |
+| 4 | Map identifica historiales y lista conserva secuencia |
+| 5 | Cola enlazada FIFO sin desplazar elementos |
+| 6 | Dos colas respetan prioridad y orden |
+| 7 | Dos pilas LIFO guardan acciones reversibles |
+| 8 | Integramos recepción, registro y corrección |
+| 9 | Recursión recorre jerarquía arbitraria |
+| 10 | Retorno temprano, rutas y suma con descuento único |
+| 11 | Recursión en lista: claridad vs. memoria de pila |
+| 12 | Demo, pruebas integrales y módulos reorganizados |
+La elección de estructuras responde al tipo de recorrido y a la complejidad, no a usar una estructura por moda. La tabla completa de complejidades está en README.
+
+Evidencia de ejecución de `pruebas/todo.js` (Node v24.22.2):
+
+```text
+OK - nodos
+OK - lista
+OK - registro
+OK - cola
+OK - recepcion
+OK - editor
+OK - integracion
+OK - catalogo
+OK - recursion
+Suites: 9 Fallas: 0
+```

@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const Recepcion=require("../src/Recepcion");
+const Recepcion=require("../src/dominio/Recepcion");
 const {simular,mostrarAtenciones}=require("../src/simulacion");
 const r=new Recepcion();assert.equal(r.llamarSiguiente(),null);
 r.registrarLlegada({mascota:"A",tipo:"General"});r.registrarLlegada({mascota:"B",tipo:"Urgencia"});r.registrarLlegada({mascota:"C",tipo:"Urgencia"});

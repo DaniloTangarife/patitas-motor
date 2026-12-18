@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const Lista=require("../src/ListaEnlazada");
+const Lista=require("../src/estructuras/ListaEnlazada");
 function verificar(lista,esperado){
   assert.deepEqual(lista.aArreglo(),esperado);
   assert.equal(lista.obtenerTamanio(),esperado.length);

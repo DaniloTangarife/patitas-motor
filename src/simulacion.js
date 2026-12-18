@@ -1,4 +1,4 @@
-const Recepcion=require("./Recepcion");
+const Recepcion=require("./dominio/Recepcion");
 const llegadas=[
   ["Toby",480,"General","Control de vacunas"],
   ["Max",485,"General","Revisión de piel"],
@@ -33,7 +33,7 @@ function mostrarAtenciones(atenciones){
 }
 
 const {crearRegistro}=require("./datos");
-const Editor=require("./Editor");
+const Editor=require("./dominio/Editor");
 const {mostrarHistoriales}=require("./reporte");
 function simularIntegrado(){
   const registro=crearRegistro(), editor=new Editor(registro);let correccion=null;

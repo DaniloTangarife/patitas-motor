@@ -1,4 +1,4 @@
-const Pila=require("./Pila");
+const Pila=require("../estructuras/Pila");
 class Editor{
   constructor(registro){this.registro=registro;this.pilaDeshacer=new Pila();this.pilaRehacer=new Pila();}
   guardar(accion){this.pilaDeshacer.apilar(accion);this.pilaRehacer=new Pila();}

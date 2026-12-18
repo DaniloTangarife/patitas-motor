@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
-const Pila=require("../src/Pila");
-const Registro=require("../src/RegistroClinico");
-const Editor=require("../src/Editor");
+const Pila=require("../src/estructuras/Pila");
+const Registro=require("../src/dominio/RegistroClinico");
+const Editor=require("../src/dominio/Editor");
 const p=new Pila();assert.equal(p.desapilar(),null);p.apilar("A");p.apilar("B");
 assert.equal(p.verTope(),"B");assert.equal(p.tamanio(),2);assert.equal(p.desapilar(),"B");assert.equal(p.desapilar(),"A");assert.ok(p.estaVacia());
 const r=new Registro(),e=new Editor(r);

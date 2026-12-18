@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const Nodo = require("../src/Nodo");
+const Nodo = require("../src/estructuras/Nodo");
 const a = new Nodo({fecha:"02/02", motivo:"Vacunación anual", veterinario:"Dra. Ríos", costo:85000});
 const b = new Nodo({fecha:"15/03", motivo:"Control de peso", veterinario:"Dr. Gómez", costo:40000});
 const c = new Nodo({fecha:"20/05", motivo:"Limpieza dental", veterinario:"Dra. Ríos", costo:150000});

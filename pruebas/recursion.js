@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const Lista=require("../src/ListaEnlazada");
+const Lista=require("../src/estructuras/ListaEnlazada");
 const {crearRegistro}=require("../src/datos");
 const {costoTotal}=require("../src/reporte");
 for(const [mascota,lista] of crearRegistro().historiales){

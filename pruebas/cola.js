@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const Cola=require("../src/Cola");
+const Cola=require("../src/estructuras/Cola");
 const c=new Cola();
 const turnos=["Lola","Toby","Mía","Max","Luna"].map((mascota,i)=>({mascota,tutor:"No informado",horaLlegada:480+i,motivo:"Consulta"}));
 for(const t of turnos)c.encolar(t);

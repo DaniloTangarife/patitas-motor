@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const c=require("../src/catalogo");
+const c=require("../src/dominio/catalogo");
 assert.equal(c.contarServicios(c.catalogo),9);assert.equal(c.profundidad(c.catalogo),3);
 c.listarCatalogo(c.catalogo);
 const ampliado=c.catalogoAmpliado();

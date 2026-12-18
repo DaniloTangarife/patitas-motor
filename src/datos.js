@@ -1,4 +1,4 @@
-const RegistroClinico=require("./RegistroClinico");
+const RegistroClinico=require("./dominio/RegistroClinico");
 const filas=[
   ["Lola","02/02","Vacunación anual","Dra. Ríos",85000],
   ["Lola","15/03","Control de peso","Dr. Gómez",40000],
