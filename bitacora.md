@@ -48,3 +48,21 @@ Evidencia de ejecución de `pruebas/lista.js` (Node v24.22.2):
 ```text
 Seis casos de inserción: OK
 ```
+
+## MiniReto 3: corrección de enlaces
+Diagramas previos:
+~~~text
+Cabeza: H→A→B→C=T → H→B→C=T
+Intermedio: H→A→B→C=T → A.siguiente=C → H→A→C=T
+Cola: H→A→B→C=T → B.siguiente=null; T=B
+Único: H=T=A → H=T=null
+Insertar tras B: A→B→C → A→B→X→C (X.siguiente=C antes de cambiar B)
+~~~
+Buscar, insertar tras condición y eliminar cuestan O(n) en el peor caso, O(1) espacio. Eliminar cabeza es O(1) si coincide. La cola no tiene referencia al anterior, así que eliminarla requiere recorrer. Si no hay coincidencia no se cambia nada.
+
+Evidencia de ejecución de `pruebas/lista.js` (Node v24.22.2):
+
+```text
+Seis casos de inserción: OK
+Casos borde, búsqueda e inserción intermedia: OK
+```
