@@ -185,3 +185,52 @@ Evidencia de ejecución de `pruebas/integracion.js` (Node v24.22.2):
 ```text
 Siete registros correctos; corrección y sala vacía: OK
 ```
+
+## MiniReto 9: catálogo jerárquico
+Diseño previo:
+| Función | Base | Reducción | Combinación |
+|---|---|---|---|
+| contarServicios | hoja: longitud de servicios | visitar cada subcategoría | sumar |
+| listarCatalogo | hoja: imprimir servicios, no hay más llamadas | hijo, nivel+1 | imprimir con sangría |
+| profundidad | hoja: 1 nivel | profundidad de cada hijo | 1 + máximo |
+Traza contarServicios(Cirugías): entra con 0; llama Esterilización (2, sin hijos, retorna 2); llama Limpieza dental (1, sin hijos, retorna 1); Cirugías retorna 0+2+1=3. Conteo original 9; profundidad 3 contando raíz. Nueva rama Oftalmología (servicio de ejemplo valor 160000 COP, no dado por la consigna) eleva conteo a 10 y profundidad a 4 sin cambiar funciones.
+
+Evidencia de ejecución de `pruebas/catalogo.js` (Node v24.22.2):
+
+```text
+Patitas
+  Consultas
+    Consulta general: $60.000
+    Consulta a domicilio: $90.000
+    Especializada
+      Dermatología: $110.000
+      Cardiología: $130.000
+  Cirugías
+    Esterilización
+      Gata: $280.000
+      Perra: $350.000
+    Limpieza dental
+      Con anestesia: $150.000
+  Vacunas
+    Rabia: $45.000
+    Triple felina: $85.000
+Patitas
+  Consultas
+    Consulta general: $60.000
+    Consulta a domicilio: $90.000
+    Especializada
+      Dermatología: $110.000
+      Cardiología: $130.000
+      Oftalmología
+        Revisión ocular: $160.000
+  Cirugías
+    Esterilización
+      Gata: $280.000
+      Perra: $350.000
+    Limpieza dental
+      Con anestesia: $150.000
+  Vacunas
+    Rabia: $45.000
+    Triple felina: $85.000
+Conteo, listado, profundidad original y ampliada: OK
+```

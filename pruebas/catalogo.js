@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict");
+const c=require("../src/catalogo");
+assert.equal(c.contarServicios(c.catalogo),9);assert.equal(c.profundidad(c.catalogo),3);
+c.listarCatalogo(c.catalogo);
+const ampliado=c.catalogoAmpliado();
+assert.equal(c.contarServicios(ampliado),10);assert.equal(c.profundidad(ampliado),4);
+c.listarCatalogo(ampliado);
+const vacia={nombre:"Vacía",servicios:[],subcategorias:[]};
+assert.equal(c.contarServicios(vacia),0);assert.equal(c.profundidad(vacia),1);
+console.log("Conteo, listado, profundidad original y ampliada: OK");
