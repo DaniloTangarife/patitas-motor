@@ -82,3 +82,28 @@ Evidencia de ejecución de `pruebas/registro.js` (Node v24.22.2):
 ```text
 Registro y totales: OK
 ```
+
+## MiniReto 5: cola
+~~~text
+Lola: frente=final→Lola→null
+Toby: frente→Lola→Toby←final
+Mía: frente→Lola→Toby→Mía←final
+Desencolar: sale Lola; frente→Toby→Mía←final
+~~~
+FIFO: encolar/desencolar/verFrente/estaVacia/tamanio O(1) con nodos. En arreglo push O(1) amortizado, shift O(n) por desplazamientos, leer primero/length O(1). Procesar n entradas es O(n) para cola enlazada y O(n²) en el modelo de desplazamiento de arreglos. El benchmark mide encolado y desencolado por separado.
+
+Evidencia de ejecución de `pruebas/cola.js` (Node v24.22.2):
+
+```text
+FIFO y casos borde: OK
+```
+
+Evidencia de ejecución de `pruebas/medir-cola.js` (Node v24.22.2):
+
+```text
+Cola: encolar 100000: 10.146ms
+Cola: desencolar 100000: 1.491ms
+Arreglo: push 100000: 2.218ms
+Arreglo: shift 100000: 635.848ms
+Ambas estructuras vacías: true
+```

@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict");
+const Cola=require("../src/Cola");
+const c=new Cola();
+const turnos=["Lola","Toby","Mía","Max","Luna"].map((mascota,i)=>({mascota,tutor:"No informado",horaLlegada:480+i,motivo:"Consulta"}));
+for(const t of turnos)c.encolar(t);
+assert.equal(c.tamanio(),5);assert.equal(c.verFrente(),turnos[0]);
+for(const t of turnos)assert.equal(c.desencolar(),t);
+assert.equal(c.desencolar(),null);assert.equal(c.verFrente(),null);assert.ok(c.estaVacia());
+assert.equal(c.frente,null);assert.equal(c.final,null);
+c.encolar(turnos[0]);assert.equal(c.desencolar(),turnos[0]);assert.equal(c.final,null);
+console.log("FIFO y casos borde: OK");
