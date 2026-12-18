@@ -285,3 +285,77 @@ Patitas
 Conteo, listado, profundidad original y ampliada: OK
 Rutas, búsqueda, paquete $702000 y cinco servicios en rango: OK
 ```
+
+## MiniReto 11: recursión en listas
+| Método | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| tamanioRecursivo | null → 0 | siguiente | 1 + resultado |
+| costoTotalRecursivo | null → 0 | siguiente | costo + resultado |
+| buscarRecursivo | null → null; coincide → dato | siguiente | retornar resultado |
+| imprimirAlReves | null → retornar | siguiente antes de imprimir | imprimir al regresar |
+Trazas Lola: tamaño A→B→C→null(0), C=1, B=2, A=3. Costo A85000→B40000→C150000→null(0), retorna 150000,190000,275000. Buscar control A no, B sí, retorna B y detiene. Reverso A→B→C→null; al desapilar imprime C, B, A sin arreglo ni pila explícita.
+| Operación | Iterativa tiempo/espacio | Recursiva tiempo/espacio |
+|---|---|---|
+| tamaño por recorrido | O(n)/O(1); contador oficial O(1)/O(1) | O(n)/O(n) |
+| total | O(n)/O(1) | O(n)/O(n) |
+| búsqueda | O(n)/O(1) peor caso | O(n)/O(n) peor caso |
+| reverso | O(n)/O(n) con referencias auxiliares sin modificar lista | O(n)/O(n) pila implícita |
+Decisión: tamaño almacenado O(1), total y búsqueda iterativos para listas grandes. ImprimirAlReves se conserva como demostración recursiva para listas pequeñas; en producción usaría versión iterativa con almacenamiento explícito o lista doblemente enlazada. La profundidad de llamadas depende de Node y su configuración, no existe un límite universal.
+
+Evidencia de ejecución de `pruebas/recursion.js` (Node v24.22.2):
+
+```text
+Lola: recursión coincide
+{
+  fecha: '20/05',
+  motivo: 'Limpieza dental',
+  veterinario: 'Dra. Ríos',
+  costo: 150000
+}
+{
+  fecha: '15/03',
+  motivo: 'Control de peso',
+  veterinario: 'Dr. Gómez',
+  costo: 40000
+}
+{
+  fecha: '02/02',
+  motivo: 'Vacunación anual',
+  veterinario: 'Dra. Ríos',
+  costo: 85000
+}
+Toby: recursión coincide
+{
+  fecha: '05/04',
+  motivo: 'Vacunación anual',
+  veterinario: 'Dra. Ríos',
+  costo: 85000
+}
+{
+  fecha: '12/01',
+  motivo: 'Radiografía de pata',
+  veterinario: 'Dr. Gómez',
+  costo: 120000
+}
+{
+  fecha: '10/01',
+  motivo: 'Consulta por cojera',
+  veterinario: 'Dr. Gómez',
+  costo: 60000
+}
+Mía: recursión coincide
+{
+  fecha: '25/02',
+  motivo: 'Control posquirúrgico',
+  veterinario: 'Dra. Ríos',
+  costo: 0
+}
+{
+  fecha: '18/02',
+  motivo: 'Esterilización',
+  veterinario: 'Dra. Ríos',
+  costo: 280000
+}
+RangeError: Maximum call stack size exceeded
+Tamaño oficial con 100000: 100000 OK
+```
