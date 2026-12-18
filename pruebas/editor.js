@@ -1,0 +1,22 @@
+const assert=require("node:assert/strict");
+const Pila=require("../src/Pila");
+const Registro=require("../src/RegistroClinico");
+const Editor=require("../src/Editor");
+const p=new Pila();assert.equal(p.desapilar(),null);p.apilar("A");p.apilar("B");
+assert.equal(p.verTope(),"B");assert.equal(p.tamanio(),2);assert.equal(p.desapilar(),"B");assert.equal(p.desapilar(),"A");assert.ok(p.estaVacia());
+const r=new Registro(),e=new Editor(r);
+const datos=()=>r.obtenerHistorial("Lola")?.aArreglo().map(x=>x.motivo)||[];
+function verificar(esperado,d,h){assert.deepEqual(datos(),esperado);assert.equal(e.pilaDeshacer.tamanio(),d);assert.equal(e.pilaRehacer.tamanio(),h);console.log(esperado,"D:",d,"R:",h);}
+assert.equal(e.deshacer(),null);assert.equal(e.rehacer(),null);
+e.agregar("Lola",{motivo:"A"});verificar(["A"],1,0);
+e.agregar("Lola",{motivo:"B"});verificar(["A","B"],2,0);
+e.eliminar("Lola",x=>x.motivo==="A");verificar(["B"],3,0);
+e.deshacer();verificar(["A","B"],2,1);
+e.deshacer();verificar(["A"],1,2);
+e.rehacer();verificar(["A","B"],2,1);
+e.agregar("Lola",{motivo:"C"});verificar(["A","B","C"],3,0);
+assert.equal(e.rehacer(),null);verificar(["A","B","C"],3,0);
+e.eliminar("Lola",x=>x.motivo==="B");e.deshacer();assert.deepEqual(datos(),["A","B","C"]);
+e.eliminar("Lola",x=>x.motivo==="C");e.deshacer();assert.deepEqual(datos(),["A","B","C"]);
+assert.equal(e.eliminar("Desconocida",()=>true),null);
+console.log("Pila y editor, incluido orden restaurado: OK");

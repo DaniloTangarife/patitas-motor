@@ -140,3 +140,31 @@ Urgencia: 8.33 min
 General: 58.75 min
 Prioridad, FIFO y cálculo manual: OK
 ```
+
+## MiniReto 7: deshacer y rehacer
+Pila enlazada: tope → último dato → anteriores; apilar/desapilar/verTope/tamanio/estaVacia O(1) sin redimensionar arreglos. El Editor guarda la referencia del dato eliminado y su predecesor para restaurar exactamente su posición, incluso al inicio. Dos pilas: D (deshacer), R (rehacer); listas de abajo a arriba.
+| Paso | Historial | D | R |
+|---|---|---|---|
+| agregar A | A | +A | — |
+| agregar B | A B | +A +B | — |
+| eliminar A | B | +A +B -A | — |
+| deshacer | A B | +A +B | -A |
+| deshacer | A | +A | -A +B |
+| rehacer | A B | +A +B | -A |
+| agregar C | A B C | +A +B +C | — |
+| rehacer | A B C | +A +B +C | — |
+Una acción nueva efectiva reemplaza R por una pila vacía en O(1). Las acciones de Editor que requieren localizar una atención o recuperar su posición son O(n), aunque las pilas son O(1).
+
+Evidencia de ejecución de `pruebas/editor.js` (Node v24.22.2):
+
+```text
+[ 'A' ] D: 1 R: 0
+[ 'A', 'B' ] D: 2 R: 0
+[ 'B' ] D: 3 R: 0
+[ 'A', 'B' ] D: 2 R: 1
+[ 'A' ] D: 1 R: 2
+[ 'A', 'B' ] D: 2 R: 1
+[ 'A', 'B', 'C' ] D: 3 R: 0
+[ 'A', 'B', 'C' ] D: 3 R: 0
+Pila y editor, incluido orden restaurado: OK
+```
