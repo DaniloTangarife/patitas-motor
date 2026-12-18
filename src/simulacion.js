@@ -31,5 +31,31 @@ function mostrarAtenciones(atenciones){
   }
   return promedios;
 }
-if(require.main===module)mostrarAtenciones(simular().atenciones);
-module.exports={llegadas,simular,mostrarAtenciones,hora};
+
+const {crearRegistro}=require("./datos");
+const Editor=require("./Editor");
+const {mostrarHistoriales}=require("./reporte");
+function simularIntegrado(){
+  const registro=crearRegistro(), editor=new Editor(registro);let correccion=null;
+  const {atenciones,recepcion}=simular(llegadas,fila=>{
+    // La consigna no da tarifas ni veterinarios de los turnos del sábado.
+    const dato={fecha:"Sábado "+hora(fila.fin),motivo:fila.motivo,veterinario:"No informado",costo:0,costoInformado:false};
+    if(fila.mascota==="Luna"){
+      editor.agregar("Toby",dato);
+      editor.deshacer();
+      correccion="Atención de Luna registrada en Toby por error; deshecha y registrada en Luna.";
+    }
+    editor.agregar(fila.mascota,dato);
+  });
+  return {atenciones,recepcion,registro,editor,correccion};
+}
+function mostrarSimulacion(){
+  const resultado=simularIntegrado();
+  mostrarAtenciones(resultado.atenciones);
+  console.log(resultado.correccion);
+  if(resultado.recepcion.llamarSiguiente()===null)console.log("Sala vacía: no hay turnos pendientes.");
+  console.log("Historiales actualizados (costos de la simulación no informados):");
+  mostrarHistoriales(resultado.registro);
+}
+if(require.main===module)mostrarSimulacion();
+module.exports={llegadas,simular,mostrarAtenciones,hora,simularIntegrado,mostrarSimulacion};

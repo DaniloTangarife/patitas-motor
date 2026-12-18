@@ -168,3 +168,20 @@ Evidencia de ejecución de `pruebas/editor.js` (Node v24.22.2):
 [ 'A', 'B', 'C' ] D: 3 R: 0
 Pila y editor, incluido orden restaurado: OK
 ```
+
+## MiniReto 8: integración
+El error simulado fue asignar la consulta de Luna al historial de Toby. Deshacer retira exactamente el objeto recién agregado; luego la acción nueva la registra en Luna e invalida rehacer. Las atenciones se registran al terminar el turno. Fecha, tutor, veterinario y costo no están especificados completamente para esa mañana: se usa etiqueta Sábado con hora de fin, No informado y costo 0 marcado costoInformado:false, no se supone una tarifa ni se modifica la facturación histórica.
+| Estructura | Principio | Uso | Operaciones |
+|---|---|---|---|
+| Nodo/ListaEnlazada | Secuencial | Historial | inicio/final O(1), búsqueda/eliminación por condición O(n), recorrido O(n) |
+| Cola | FIFO | Turnos | encolar/desencolar/frente/tamaño O(1) |
+| Pila | LIFO | Historial de acciones | apilar/desapilar/tope/tamaño O(1) |
+| Map | clave-valor | Historial por mascota | get/set O(1) esperado |
+| Recepcion | Prioridad + FIFO | dos colas | registrar/llamar O(1) |
+| Editor | LIFO y lista | correcciones | agregar O(1) esperado, eliminar/undo/redo O(n) peor caso |
+
+Evidencia de ejecución de `pruebas/integracion.js` (Node v24.22.2):
+
+```text
+Siete registros correctos; corrección y sala vacía: OK
+```
