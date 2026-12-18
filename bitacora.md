@@ -234,3 +234,54 @@ Patitas
     Triple felina: $85.000
 Conteo, listado, profundidad original y ampliada: OK
 ```
+
+## MiniReto 10: búsquedas y paquetes
+| Función | Base | Reducción | Combinación |
+|---|---|---|---|
+| buscarServicio | servicio local encontrado, o hoja sin coincidencias null | buscar hija | retornar primer resultado no nulo |
+| rutaDeServicio | encontrado local: ruta de categoría + servicio; hoja sin coincidencia null | descender agregando categoría | propagar primera ruta |
+| sumarPrecios | hoja: suma local | sumar hijos | agregar subtotales |
+| precioPaquete | usa sumarPrecios | descuento fuera de la recursión | total × 0,9 una sola vez |
+| serviciosEnRango | hoja: filtrar servicios locales | visitar hija | agregar coincidencias a acumulador |
+Trazas: buscarServicio(Patitas,"Gata") explora Consultas y Especializada (null), luego Cirugías → Esterilización → Gata (280000), retorna sin visitar Limpieza dental ni Vacunas. rutaDeServicio sigue el mismo camino, añade Patitas → Cirugías → Esterilización → Gata. sumarPrecios(Cirugías): Esterilización 630000, Limpieza dental 150000, retorna 780000. precioPaquete aplica 10% y retorna 702000. Error del descuento reiterado: 630000×0,9 + 150000×0,9 = 702000; descontar de nuevo en Cirugías daría 631800, incorrecto. serviciosEnRango: Consultas aporta 90000, Especializada 110000 y 130000; Cirugías aporta 150000; Vacunas 85000; cinco coincidencias. Categoría vacía retorna 0, null o [] según función.
+
+Evidencia de ejecución de `pruebas/catalogo.js` (Node v24.22.2):
+
+```text
+Patitas
+  Consultas
+    Consulta general: $60.000
+    Consulta a domicilio: $90.000
+    Especializada
+      Dermatología: $110.000
+      Cardiología: $130.000
+  Cirugías
+    Esterilización
+      Gata: $280.000
+      Perra: $350.000
+    Limpieza dental
+      Con anestesia: $150.000
+  Vacunas
+    Rabia: $45.000
+    Triple felina: $85.000
+Patitas
+  Consultas
+    Consulta general: $60.000
+    Consulta a domicilio: $90.000
+    Especializada
+      Dermatología: $110.000
+      Cardiología: $130.000
+      Oftalmología
+        Revisión ocular: $160.000
+  Cirugías
+    Esterilización
+      Gata: $280.000
+      Perra: $350.000
+    Limpieza dental
+      Con anestesia: $150.000
+  Vacunas
+    Rabia: $45.000
+    Triple felina: $85.000
+Conteo, listado, profundidad original y ampliada: OK
+Rutas, búsqueda, paquete $702000 y cinco servicios en rango: OK
+```

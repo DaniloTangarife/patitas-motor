@@ -34,3 +34,36 @@ function catalogoAmpliado(){
   return copia;
 }
 module.exports={catalogo,catalogoAmpliado,contarServicios,listarCatalogo,profundidad};
+
+function buscarServicio(categoria,nombre){
+  for(const servicio of categoria.servicios)if(servicio.nombre===nombre)return servicio;
+  for(const hija of categoria.subcategorias){
+    const r=buscarServicio(hija,nombre);if(r!==null)return r;
+  }
+  return null;
+}
+function rutaDeServicio(categoria,nombre){
+  const camino=[];
+  function visitar(actual){
+    camino.push(actual.nombre);
+    for(const servicio of actual.servicios)if(servicio.nombre===nombre)return [...camino,servicio.nombre];
+    for(const hija of actual.subcategorias){const r=visitar(hija);if(r!==null)return r;}
+    camino.pop();return null;
+  }
+  return visitar(categoria);
+}
+function sumarPrecios(categoria){
+  let suma=0;for(const servicio of categoria.servicios)suma+=servicio.precio;
+  for(const hija of categoria.subcategorias)suma+=sumarPrecios(hija);
+  return suma;
+}
+function precioPaquete(categoria){return Math.round(sumarPrecios(categoria)*0.9);}
+function serviciosEnRango(categoria,min,max){
+  const resultado=[];
+  function visitar(actual){
+    for(const s of actual.servicios)if(s.precio>=min&&s.precio<=max)resultado.push(s);
+    for(const hija of actual.subcategorias)visitar(hija);
+  }
+  visitar(categoria);return resultado;
+}
+Object.assign(module.exports,{buscarServicio,rutaDeServicio,sumarPrecios,precioPaquete,serviciosEnRango});
